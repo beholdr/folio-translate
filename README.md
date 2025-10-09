@@ -130,6 +130,18 @@ if ($redirect = FolioTranslate::setSupportedLanguagesKeys(['ru', 'en'])) {
 
 In case of absent translation for current language, `setSupportedLanguagesKeys` will return redirect to a default locale version.
 
+## Helpers
+
+### `SetLocaleFromRequest` action
+
+This action sets application locale from the request (`Accept-Language` header), if this locale is supported.
+
+```php
+app(\Beholdr\FolioTranslate\Actions\SetLocaleFromRequest::class)($request);
+```
+
+
+
 ## Testing
 
 ```bash
