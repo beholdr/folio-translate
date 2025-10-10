@@ -26,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             // other middleware aliases...
+            'setLocaleFromBrowser' => \Beholdr\FolioTranslate\Middleware\SetLocaleFromBrowser::class,
             'supportedLocales' => \Beholdr\FolioTranslate\Middleware\SupportedLocales::class,
         ]);
 ```
@@ -130,17 +131,14 @@ if ($redirect = FolioTranslate::setSupportedLanguagesKeys(['ru', 'en'])) {
 
 In case of absent translation for current language, `setSupportedLanguagesKeys` will return redirect to a default locale version.
 
-## Helpers
+## `SetLocaleFromBrowser` middleware
 
-### `SetLocaleFromRequest` action
-
-This action sets application locale from the request (`Accept-Language` header), if this locale is supported.
+This middleware sets application locale from a browser request (`Accept-Language` header).
 
 ```php
-app(\Beholdr\FolioTranslate\Actions\SetLocaleFromRequest::class)($request);
+Route::get('/endpoint', EndpointController::class)
+    ->middleware('setLocaleFromBrowser');
 ```
-
-
 
 ## Testing
 
