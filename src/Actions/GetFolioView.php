@@ -13,7 +13,9 @@ class GetFolioView
     public function __invoke(string $url): ?string
     {
         $requestPath = Str::of(request()->getPathInfo());
-        $mountPath = Arr::first(Folio::mountPaths(), fn (MountPath $path) => $requestPath->startsWith($path->baseUri));
+
+        $mountPath = Arr::first(Folio::mountPaths(), fn (MountPath $path) => (is_null($path->domain) || $path->domain === request()->host()) && $requestPath->startsWith($path->baseUri));
+
         $router = new Router($mountPath);
 
         return $router->match(request(), $url)?->path;
